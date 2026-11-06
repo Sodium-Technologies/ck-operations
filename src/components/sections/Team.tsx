@@ -9,9 +9,19 @@ import {
   type PointerEvent,
   type TouchEvent,
 } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { Section } from "@/components/layout/Section";
 import { Heading } from "@/components/ui/Heading";
 import { site } from "@/content/site";
+import { revealDelay } from "@/lib/motion";
+
+const easeOut = [0.22, 1, 0.36, 1] as const;
+const cardSpring = {
+  type: "spring" as const,
+  stiffness: 170,
+  damping: 24,
+  mass: 0.9,
+};
 
 type PortraitTheme = {
   background: string;
@@ -65,9 +75,6 @@ const portraitThemes: PortraitTheme[] = [
   },
 ];
 
-const slideTransition =
-  "transform 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 350ms ease-out";
-
 function initials(name: string) {
   return name
     .split(" ")
@@ -89,11 +96,21 @@ export function Team() {
   const [isHovered, setIsHovered] = useState(false);
   const [isFocusWithin, setIsFocusWithin] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [isInView, setIsInView] = useState(true);
+  const [isDocumentVisible, setIsDocumentVisible] = useState(true);
+  const regionRef = useRef<HTMLDivElement>(null);
+  const remainingRef = useRef(6000);
+  const startedAtRef = useRef<number | null>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const activeMember = team.members[activeIndex];
   const autoplayActive =
-    !isPaused && !isHovered && !isFocusWithin && !prefersReducedMotion;
+    !isPaused &&
+    !isHovered &&
+    !isFocusWithin &&
+    !prefersReducedMotion &&
+    isInView &&
+    isDocumentVisible;
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -105,20 +122,69 @@ export function Team() {
   }, []);
 
   useEffect(() => {
-    if (!autoplayActive) return;
+    const node = regionRef.current;
+    if (!node || !("IntersectionObserver" in window)) return;
 
-    const interval = window.setInterval(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.2 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const update = () =>
+      setIsDocumentVisible(document.visibilityState === "visible");
+
+    update();
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
+
+  useEffect(() => {
+    if (!autoplayActive) {
+      if (startedAtRef.current !== null) {
+        remainingRef.current = Math.max(
+          0,
+          remainingRef.current - (performance.now() - startedAtRef.current),
+        );
+        startedAtRef.current = null;
+      }
+      return;
+    }
+
+    startedAtRef.current = performance.now();
+    const timeout = window.setTimeout(() => {
+      remainingRef.current = 6000;
+      startedAtRef.current = null;
       setActiveIndex((current) => (current + 1) % count);
-    }, 6000);
+    }, remainingRef.current);
 
-    return () => window.clearInterval(interval);
+    return () => {
+      window.clearTimeout(timeout);
+      if (startedAtRef.current !== null) {
+        remainingRef.current = Math.max(
+          0,
+          remainingRef.current - (performance.now() - startedAtRef.current),
+        );
+        startedAtRef.current = null;
+      }
+    };
   }, [activeIndex, autoplayActive, count]);
 
+  function resetAutoplayClock() {
+    remainingRef.current = 6000;
+    startedAtRef.current = null;
+  }
+
   function goTo(index: number) {
+    resetAutoplayClock();
     setActiveIndex(((index % count) + count) % count);
   }
 
   function goBy(direction: number) {
+    resetAutoplayClock();
     setActiveIndex((current) => (current + direction + count) % count);
   }
 
@@ -181,7 +247,7 @@ export function Team() {
       aria-labelledby="team-heading"
       tabIndex={-1}
     >
-      <div className="max-w-prose">
+      <div data-reveal className="max-w-prose">
         <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
           {team.eyebrow}
         </p>
@@ -194,6 +260,9 @@ export function Team() {
       </div>
 
       <div
+        ref={regionRef}
+        data-reveal
+        style={revealDelay(1, 80)}
         role="region"
         aria-roledescription="carousel"
         aria-label={team.controls.label}
@@ -204,7 +273,7 @@ export function Team() {
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-200 pb-3">
+        <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-sky-200 pb-3">
           <p className="text-caption font-semibold text-brand-950">
             {team.controls.label}
           </p>
@@ -251,6 +320,19 @@ export function Team() {
           </div>
         </div>
 
+        <div
+          aria-hidden="true"
+          className="relative h-0.5 overflow-hidden bg-sky-200/70 motion-reduce:hidden"
+        >
+          <span
+            key={activeIndex}
+            className="block h-full w-full origin-left bg-gradient-to-r from-brand-700 via-brand-600 to-sky-400 motion-safe:animate-carousel-progress"
+            style={{
+              animationPlayState: autoplayActive ? "running" : "paused",
+            }}
+          />
+        </div>
+
         <div className="relative mt-6 md:mt-8">
           <div
             className="relative touch-pan-y overflow-hidden py-4 md:py-6"
@@ -260,32 +342,73 @@ export function Team() {
               touchStart.current = null;
             }}
           >
-            <div className="relative mx-auto aspect-[4/5] w-[72vw] max-w-[18rem] sm:w-[19rem] sm:max-w-none md:w-[17.5rem] lg:w-[21rem] xl:w-[22rem]">
+            <div
+              className="relative mx-auto aspect-[4/5] w-[72vw] max-w-[18rem] sm:w-[19rem] sm:max-w-none md:w-[17.5rem] lg:w-[21rem] xl:w-[22rem]"
+              style={{ perspective: "1200px" }}
+            >
+              <motion.div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-1/2 h-[110%] w-[135%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
+                initial={false}
+                animate={
+                  prefersReducedMotion
+                    ? { opacity: 0.55 }
+                    : isInView
+                      ? { opacity: [0.45, 0.72, 0.45] }
+                      : { opacity: 0.5 }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        duration: 9,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }
+                }
+                style={{
+                  background:
+                    "radial-gradient(circle at center, rgba(144,208,243,0.55) 0%, rgba(31,93,184,0.28) 45%, rgba(31,93,184,0) 72%)",
+                }}
+              />
               {team.members.map((member, index) => {
                 const offset = relativeOffset(index, activeIndex, count);
                 const isActive = offset === 0;
                 const isAdjacent = Math.abs(offset) === 1;
                 const theme = portraitThemes[index % portraitThemes.length];
+                const cardScale = isActive ? 1 : isAdjacent ? 0.7 : 0.55;
 
                 return (
-                  <div
+                  <motion.div
                     key={member.name}
                     aria-hidden={!isActive}
                     className="absolute left-1/2 top-0 h-full w-full"
+                    initial={false}
+                    animate={{
+                      x: `calc(-50% + ${offset * (prefersReducedMotion ? 90 : 88)}%)`,
+                      y: isActive || prefersReducedMotion ? 0 : 14,
+                      rotateY: prefersReducedMotion ? 0 : offset * -7,
+                      scale: cardScale,
+                      opacity: isActive ? 1 : isAdjacent ? 0.62 : 0,
+                    }}
+                    transition={
+                      prefersReducedMotion
+                        ? {
+                            opacity: { duration: 0.25, ease: "easeOut" },
+                            x: { duration: 0 },
+                            y: { duration: 0 },
+                            rotateY: { duration: 0 },
+                            scale: { duration: 0 },
+                          }
+                        : cardSpring
+                    }
                     style={{
                       zIndex: 30 - Math.abs(offset),
-                      opacity: isActive ? 1 : isAdjacent ? 0.62 : 0,
                       pointerEvents: isActive ? "auto" : "none",
-                      transform: `translateX(calc(-50% + ${offset * 90}%)) scale(${
-                        isActive ? 1 : isAdjacent ? 0.7 : 0.55
-                      })`,
-                      transition: prefersReducedMotion
-                        ? "none"
-                        : slideTransition,
                     }}
                   >
                     <article
-                      className={`relative h-full overflow-hidden rounded-[1.5rem] border shadow-[0_24px_60px_-24px_rgba(8,27,68,0.5)] ${
+                      className={`group/card relative h-full overflow-hidden rounded-[1.5rem] border shadow-[0_24px_60px_-24px_rgba(8,27,68,0.5)] motion-safe:transition-[transform,box-shadow,border-color] motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:border-white/70 hover:shadow-[0_34px_72px_-26px_rgba(8,27,68,0.58)] ${
                         isActive ? "border-white/40" : "border-white/15"
                       }`}
                     >
@@ -308,6 +431,27 @@ export function Team() {
                           className={`absolute h-32 w-[140%] -rotate-12 bg-gradient-to-r from-transparent via-white/10 to-transparent ${theme.beam}`}
                         />
                       </div>
+                      {isActive && isInView && !prefersReducedMotion ? (
+                        <motion.span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent md:block"
+                          initial={{
+                            x: "-140%",
+                            skewX: -14,
+                            opacity: 0,
+                          }}
+                          animate={{
+                            x: "360%",
+                            skewX: -14,
+                            opacity: [0, 1, 0],
+                          }}
+                          transition={{
+                            duration: 1.2,
+                            delay: 0.16,
+                            ease: [0.4, 0, 0.2, 1],
+                          }}
+                        />
+                      ) : null}
                       <span
                         aria-hidden="true"
                         className="absolute inset-0 flex items-center justify-center font-heading text-[6rem] font-extrabold tracking-[-0.08em] text-white/10 md:text-[7rem]"
@@ -338,16 +482,20 @@ export function Team() {
                         </p>
                       </div>
                     </article>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
 
-            <button
+            <motion.button
               type="button"
               aria-label={team.controls.previous}
+              style={{ y: "-50%" }}
               onClick={() => goBy(-1)}
-              className="absolute left-1 top-1/2 z-40 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/85 text-brand-700 shadow-[0_8px_24px_rgba(8,27,68,0.18)] backdrop-blur-sm transition hover:bg-white motion-reduce:transition-none md:size-12"
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.06 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
+              transition={{ type: "spring", stiffness: 380, damping: 24 }}
+              className="absolute left-1 top-1/2 z-40 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/85 text-brand-700 shadow-[0_8px_24px_rgba(8,27,68,0.18)] backdrop-blur-sm transition-[background-color,box-shadow] duration-200 hover:bg-white md:size-12"
             >
               <svg
                 aria-hidden="true"
@@ -363,12 +511,16 @@ export function Team() {
                   strokeLinejoin="round"
                 />
               </svg>
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="button"
               aria-label={team.controls.next}
+              style={{ y: "-50%" }}
               onClick={() => goBy(1)}
-              className="absolute right-1 top-1/2 z-40 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/85 text-brand-700 shadow-[0_8px_24px_rgba(8,27,68,0.18)] backdrop-blur-sm transition hover:bg-white motion-reduce:transition-none md:size-12"
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.06 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
+              transition={{ type: "spring", stiffness: 380, damping: 24 }}
+              className="absolute right-1 top-1/2 z-40 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/85 text-brand-700 shadow-[0_8px_24px_rgba(8,27,68,0.18)] backdrop-blur-sm transition-[background-color,box-shadow] duration-200 hover:bg-white md:size-12"
             >
               <svg
                 aria-hidden="true"
@@ -384,7 +536,7 @@ export function Team() {
                   strokeLinejoin="round"
                 />
               </svg>
-            </button>
+            </motion.button>
           </div>
 
           <div
@@ -392,17 +544,34 @@ export function Team() {
             aria-atomic="true"
             className="mt-5 flex min-h-24 items-start justify-center px-4 text-center md:mt-6"
           >
-            <div
-              key={activeMember.name}
-              className="motion-safe:animate-fade-in"
-            >
-              <p className="text-caption font-semibold uppercase tracking-[0.08em] text-brand-700">
-                {activeMember.role}
-              </p>
-              <p className="mt-2 text-body text-slate-600">
-                {activeMember.focus}
-              </p>
-            </div>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={activeMember.name}
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: 14, filter: "blur(6px)" }
+                }
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: -10, filter: "blur(6px)" }
+                }
+                transition={{
+                  duration: prefersReducedMotion ? 0.2 : 0.36,
+                  ease: easeOut,
+                }}
+                className="text-center"
+              >
+                <p className="text-caption font-semibold uppercase tracking-[0.08em] text-brand-700">
+                  {activeMember.role}
+                </p>
+                <p className="mt-2 text-body text-slate-600">
+                  {activeMember.focus}
+                </p>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           <div className="mt-2 flex justify-center gap-1">
@@ -416,13 +585,13 @@ export function Team() {
                   aria-label={`${team.controls.show} ${member.name}`}
                   aria-current={selected ? "true" : undefined}
                   onClick={() => goTo(index)}
-                  className="flex h-9 w-8 items-center justify-center rounded-full"
+                  className="flex h-9 w-8 items-center justify-center rounded-full motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:scale-110 motion-reduce:transition-none"
                 >
                   <span
                     aria-hidden="true"
                     className={`h-[3px] rounded-full transition-all duration-300 motion-reduce:transition-none ${
                       selected
-                        ? "w-7 bg-brand-700"
+                        ? "w-7 bg-gradient-to-r from-brand-700 to-brand-600"
                         : "w-3 bg-sky-200 hover:bg-sky-400"
                     }`}
                   />

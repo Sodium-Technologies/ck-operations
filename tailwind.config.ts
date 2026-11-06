@@ -28,9 +28,14 @@ export default {
           from: { opacity: "0", transform: "translateY(0.375rem)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        "carousel-progress": {
+          from: { transform: "scaleX(0)" },
+          to: { transform: "scaleX(1)" },
+        },
       },
       animation: {
         "fade-in": "fade-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both",
+        "carousel-progress": "carousel-progress 6000ms linear both",
       },
       fontSize: {
         "display-mobile": ["2.25rem", { lineHeight: "1.1", fontWeight: "800" }],

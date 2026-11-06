@@ -1,13 +1,17 @@
 import { Section } from "@/components/layout/Section";
 import { Heading } from "@/components/ui/Heading";
 import { site } from "@/content/site";
+import { revealDelay } from "@/lib/motion";
 
 export function Services() {
   const { services } = site;
 
   return (
     <Section id="services" aria-labelledby="services-heading" tabIndex={-1}>
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16">
+      <div
+        data-reveal
+        className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16"
+      >
         <div className="lg:col-span-7">
           <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
             {services.eyebrow}
@@ -24,11 +28,13 @@ export function Services() {
         {services.groups.map((group, index) => (
           <li
             key={group.title}
-            className="rounded-card border border-slate-200 bg-white p-6 shadow-card motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-1 md:p-8"
+            data-reveal
+            style={revealDelay(index)}
+            className="group rounded-card border border-slate-200 bg-white p-6 shadow-card motion-safe:transition-[transform,box-shadow,border-color] motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:border-sky-400 hover:shadow-[0_18px_36px_-30px_rgba(8,27,68,0.4)] md:p-8"
           >
             <span
               aria-hidden="true"
-              className="mb-6 inline-flex size-11 items-center justify-center rounded-control bg-sky-100 text-caption font-semibold tabular-nums text-brand-700"
+              className="mb-6 inline-flex size-11 items-center justify-center rounded-control bg-sky-100 text-caption font-semibold tabular-nums text-brand-700 motion-safe:transition-colors motion-safe:duration-200 group-hover:bg-brand-700 group-hover:text-white"
             >
               {String(index + 1).padStart(2, "0")}
             </span>

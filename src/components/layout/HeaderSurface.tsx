@@ -24,7 +24,7 @@ export function HeaderSurface({ children }: { children: ReactNode }) {
   return (
     <header
       data-theme={overHero ? "dark" : "light"}
-      className="group/header sticky top-0 z-40 border-b border-slate-200 bg-white data-[theme=dark]:border-sky-200/20 data-[theme=dark]:bg-brand-950/95 data-[theme=dark]:backdrop-blur-md"
+      className="group/header sticky top-0 z-40 border-b border-slate-200 bg-white transition-[background-color,border-color] duration-500 motion-reduce:transition-none data-[theme=dark]:border-sky-200/20 data-[theme=dark]:bg-brand-950/95 data-[theme=dark]:backdrop-blur-md"
     >
       {children}
     </header>

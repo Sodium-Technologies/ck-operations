@@ -2,6 +2,7 @@ import { Section } from "@/components/layout/Section";
 import { Heading } from "@/components/ui/Heading";
 import { site } from "@/content/site";
 import { getContactEnv } from "@/lib/env";
+import { revealDelay } from "@/lib/motion";
 import { ContactForm } from "./ContactForm";
 
 export function Contact() {
@@ -9,7 +10,7 @@ export function Contact() {
   return (
     <Section id="contact" aria-labelledby="contact-heading" tabIndex={-1}>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
+        <div data-reveal className="lg:col-span-5">
           <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
             {site.contact.eyebrow}
           </p>
@@ -29,7 +30,11 @@ export function Contact() {
             {contactEmail}
           </a>
         </div>
-        <div className="min-w-0 lg:col-span-7">
+        <div
+          data-reveal
+          style={revealDelay(1)}
+          className="min-w-0 lg:col-span-7"
+        >
           <ContactForm contactEmail={contactEmail} />
         </div>
       </div>

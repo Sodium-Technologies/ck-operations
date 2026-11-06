@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/Button";
@@ -16,6 +17,14 @@ import {
 
 export function ContactForm({ contactEmail }: { contactEmail: string }) {
   const copy = site.contact;
+  const reduceMotion = useReducedMotion();
+  const focusNameRef = useRef(false);
+  const panelMotion = {
+    initial: { opacity: 0, y: reduceMotion ? 0 : 12 },
+    animate: { opacity: 1, y: 0 },
+    exit: { opacity: 0, y: reduceMotion ? 0 : -8 },
+    transition: { duration: reduceMotion ? 0.15 : 0.25 },
+  };
   const [result, setResult] = useState<ContactResult | null>(null);
   const [ready, setReady] = useState(false);
   const successRef = useRef<HTMLDivElement>(null);
@@ -94,162 +103,194 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
   }
 
   const inputClass =
-    "mt-2 min-h-11 w-full rounded-control border border-slate-600 bg-white px-3 py-3 text-body text-ink-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/30 aria-[invalid=true]:border-danger-600";
+    "mt-2 min-h-11 w-full rounded-control border border-slate-600 bg-white px-3 py-3 text-body text-ink-900 transition-[border-color,box-shadow] duration-200 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/30 aria-[invalid=true]:border-danger-600";
   return (
     <div className="rounded-card border border-slate-200 bg-sky-50 p-6 shadow-card md:p-8">
-      {result?.ok ? (
-        <div
-          ref={successRef}
-          tabIndex={-1}
-          role="status"
-          className="rounded-control bg-sky-100 p-6 text-brand-950"
-        >
-          <h3 className="font-heading text-subheading-mobile md:text-subheading">
-            {copy.successTitle}
-          </h3>
-          <p className="mt-3">{copy.successDetail}</p>
-          <Button
-            className="mt-6"
-            onClick={() => {
-              setResult(null);
-              requestAnimationFrame(() => setFocus("name"));
-            }}
+      <AnimatePresence mode="wait" initial={false}>
+        {result?.ok ? (
+          <motion.div
+            key="success"
+            {...panelMotion}
+            onAnimationComplete={() => successRef.current?.focus()}
+            ref={successRef}
+            tabIndex={-1}
+            role="status"
+            className="rounded-control bg-sky-100 p-6 text-brand-950"
           >
-            {copy.sendAnother}
-          </Button>
-        </div>
-      ) : (
-        <form
-          method="post"
-          action="/api/contact"
-          noValidate
-          onSubmit={handleSubmit(submit)}
-          aria-busy={isSubmitting}
-          aria-label={copy.heading}
-        >
-          <p className="mb-6 text-caption text-slate-600">{copy.required}</p>
-          <fieldset
-            disabled={isSubmitting}
-            className="grid min-w-0 gap-6 sm:grid-cols-2"
-          >
-            {(["name", "email", "company", "portfolioSize"] as const).map(
-              (field) => (
-                <div key={field} className="min-w-0">
-                  <label
-                    htmlFor={`contact-${field}`}
-                    className="text-caption font-semibold text-ink-900"
-                  >
-                    {copy.fields[field]}
-                  </label>
-                  <input
-                    {...register(field)}
-                    id={`contact-${field}`}
-                    type={field === "email" ? "email" : "text"}
-                    inputMode={
-                      field === "portfolioSize" ? "numeric" : undefined
-                    }
-                    autoComplete={
-                      {
-                        name: "name",
-                        email: "email",
-                        company: "organization",
-                        portfolioSize: "off",
-                      }[field]
-                    }
-                    maxLength={
-                      { name: 100, email: 254, company: 150, portfolioSize: 9 }[
-                        field
-                      ]
-                    }
-                    required
-                    aria-invalid={!!errors[field]}
-                    aria-describedby={
-                      errors[field] ? `contact-${field}-error` : undefined
-                    }
-                    className={inputClass}
-                  />
-                  {errors[field] && (
-                    <p
-                      id={`contact-${field}-error`}
-                      role="alert"
-                      className="mt-2 text-caption text-danger-600"
-                    >
-                      {errors[field]?.message}
-                    </p>
-                  )}
-                </div>
-              ),
-            )}
-            <div className="sm:col-span-2">
-              <label
-                htmlFor="contact-message"
-                className="text-caption font-semibold text-ink-900"
-              >
-                {copy.fields.message}
-              </label>
-              <textarea
-                {...register("message")}
-                id="contact-message"
-                required
-                rows={5}
-                maxLength={4000}
-                aria-invalid={!!errors.message}
-                aria-describedby={`contact-message-help${errors.message ? " contact-message-error" : ""}`}
-                className={`${inputClass} resize-y`}
-              />
-              <p
-                id="contact-message-help"
-                className="mt-2 text-caption text-slate-600"
-              >
-                {copy.sensitiveInfo}
-              </p>
-              {errors.message && (
-                <p
-                  id="contact-message-error"
-                  role="alert"
-                  className="mt-2 text-caption text-danger-600"
-                >
-                  {errors.message.message}
-                </p>
-              )}
-            </div>
-            <div hidden aria-hidden="true">
-              <label htmlFor="contact-website">{copy.fields.website}</label>
-              <input
-                {...register("website")}
-                id="contact-website"
-                tabIndex={-1}
-                autoComplete="off"
-              />
-            </div>
+            <h3 className="font-heading text-subheading-mobile md:text-subheading">
+              {copy.successTitle}
+            </h3>
+            <p className="mt-3">{copy.successDetail}</p>
             <Button
-              type="submit"
-              disabled={!ready || isSubmitting}
-              className="sm:col-span-2"
+              className="mt-6"
+              onClick={() => {
+                setResult(null);
+                focusNameRef.current = true;
+              }}
             >
-              {isSubmitting ? copy.submitting : copy.submit}
+              {copy.sendAnother}
             </Button>
-          </fieldset>
-          {result && !result.ok && (
-            <div role="alert" className="mt-6 text-danger-600">
-              <p>{result.error}</p>
-              <p className="mt-2 text-ink-900">
-                {copy.fallback}{" "}
-                <a
-                  className="break-all rounded-control text-brand-700 underline underline-offset-4"
-                  href={`mailto:${contactEmail}`}
+          </motion.div>
+        ) : (
+          <motion.form
+            key="form"
+            {...panelMotion}
+            onAnimationComplete={() => {
+              if (focusNameRef.current) {
+                setFocus("name");
+                focusNameRef.current = false;
+              }
+            }}
+            method="post"
+            action="/api/contact"
+            noValidate
+            onSubmit={handleSubmit(submit)}
+            aria-busy={isSubmitting}
+            aria-label={copy.heading}
+          >
+            <p className="mb-6 text-caption text-slate-600">{copy.required}</p>
+            <fieldset
+              disabled={isSubmitting}
+              className="grid min-w-0 gap-6 sm:grid-cols-2"
+            >
+              {(["name", "email", "company", "portfolioSize"] as const).map(
+                (field) => (
+                  <div key={field} className="min-w-0">
+                    <label
+                      htmlFor={`contact-${field}`}
+                      className="text-caption font-semibold text-ink-900"
+                    >
+                      {copy.fields[field]}
+                    </label>
+                    <input
+                      {...register(field)}
+                      id={`contact-${field}`}
+                      type={field === "email" ? "email" : "text"}
+                      inputMode={
+                        field === "portfolioSize" ? "numeric" : undefined
+                      }
+                      autoComplete={
+                        {
+                          name: "name",
+                          email: "email",
+                          company: "organization",
+                          portfolioSize: "off",
+                        }[field]
+                      }
+                      maxLength={
+                        {
+                          name: 100,
+                          email: 254,
+                          company: 150,
+                          portfolioSize: 9,
+                        }[field]
+                      }
+                      required
+                      aria-invalid={!!errors[field]}
+                      aria-describedby={
+                        errors[field] ? `contact-${field}-error` : undefined
+                      }
+                      className={inputClass}
+                    />
+                    {errors[field] && (
+                      <p
+                        id={`contact-${field}-error`}
+                        role="alert"
+                        className="mt-2 text-caption text-danger-600 motion-safe:animate-fade-in"
+                      >
+                        {errors[field]?.message}
+                      </p>
+                    )}
+                  </div>
+                ),
+              )}
+              <div className="sm:col-span-2">
+                <label
+                  htmlFor="contact-message"
+                  className="text-caption font-semibold text-ink-900"
                 >
-                  {contactEmail}
-                </a>
-                .
-              </p>
-            </div>
-          )}
-          <noscript>
-            <p className="mt-6 text-ink-900">{copy.noScript}</p>
-          </noscript>
-        </form>
-      )}
+                  {copy.fields.message}
+                </label>
+                <textarea
+                  {...register("message")}
+                  id="contact-message"
+                  required
+                  rows={5}
+                  maxLength={4000}
+                  aria-invalid={!!errors.message}
+                  aria-describedby={`contact-message-help${errors.message ? " contact-message-error" : ""}`}
+                  className={`${inputClass} resize-y`}
+                />
+                <p
+                  id="contact-message-help"
+                  className="mt-2 text-caption text-slate-600"
+                >
+                  {copy.sensitiveInfo}
+                </p>
+                {errors.message && (
+                  <p
+                    id="contact-message-error"
+                    role="alert"
+                    className="mt-2 text-caption text-danger-600 motion-safe:animate-fade-in"
+                  >
+                    {errors.message.message}
+                  </p>
+                )}
+              </div>
+              <div hidden aria-hidden="true">
+                <label htmlFor="contact-website">{copy.fields.website}</label>
+                <input
+                  {...register("website")}
+                  id="contact-website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+              <Button
+                type="submit"
+                disabled={!ready || isSubmitting}
+                className="sm:col-span-2"
+              >
+                {isSubmitting ? (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="size-4 rounded-full border-2 border-white/40 border-t-white motion-safe:animate-spin"
+                    />
+                    {copy.submitting}
+                  </>
+                ) : (
+                  copy.submit
+                )}
+              </Button>
+            </fieldset>
+            <AnimatePresence>
+              {result && !result.ok && (
+                <motion.div
+                  {...panelMotion}
+                  role="alert"
+                  className="mt-6 text-danger-600"
+                >
+                  <p>{result.error}</p>
+                  <p className="mt-2 text-ink-900">
+                    {copy.fallback}{" "}
+                    <a
+                      className="break-all rounded-control text-brand-700 underline underline-offset-4"
+                      href={`mailto:${contactEmail}`}
+                    >
+                      {contactEmail}
+                    </a>
+                    .
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+            <noscript>
+              <p className="mt-6 text-ink-900">{copy.noScript}</p>
+            </noscript>
+          </motion.form>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

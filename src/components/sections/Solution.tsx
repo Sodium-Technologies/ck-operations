@@ -1,6 +1,7 @@
 import { Section } from "@/components/layout/Section";
 import { Heading } from "@/components/ui/Heading";
 import { site } from "@/content/site";
+import { revealDelay } from "@/lib/motion";
 
 export function Solution() {
   const { solution } = site;
@@ -12,7 +13,10 @@ export function Solution() {
       aria-labelledby="solution-heading"
       tabIndex={-1}
     >
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16">
+      <div
+        data-reveal
+        className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16"
+      >
         <div className="lg:col-span-7">
           <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
             {solution.eyebrow}
@@ -25,7 +29,11 @@ export function Solution() {
           {solution.description}
         </p>
       </div>
-      <div className="mt-12 overflow-hidden rounded-card border border-sky-200 bg-white shadow-card">
+      <div
+        data-reveal
+        style={revealDelay(1, 80)}
+        className="mt-12 overflow-hidden rounded-card border border-sky-200 bg-white shadow-card"
+      >
         <ol className="grid md:grid-cols-3">
           {solution.steps.map((step, index) => (
             <li

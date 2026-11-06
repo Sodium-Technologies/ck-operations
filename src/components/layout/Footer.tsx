@@ -33,7 +33,7 @@ export function Footer() {
             </a>
             <a
               href={`mailto:${contactEmail}`}
-              className="mt-6 flex w-fit min-h-11 max-w-full items-center break-all rounded-control text-caption text-sky-200 underline underline-offset-4"
+              className="mt-6 flex w-fit min-h-11 max-w-full items-center break-all rounded-control text-caption text-sky-200 underline underline-offset-4 transition-colors duration-200 hover:text-white"
             >
               {contactEmail}
             </a>
@@ -47,7 +47,7 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="inline-flex min-h-11 items-center rounded-control text-caption text-sky-200 underline-offset-4 hover:text-white hover:underline"
+                    className="inline-flex min-h-11 items-center rounded-control text-caption text-sky-200 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline"
                   >
                     {link.label}
                   </a>

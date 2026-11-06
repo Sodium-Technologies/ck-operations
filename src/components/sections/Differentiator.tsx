@@ -1,6 +1,7 @@
 import { Section } from "@/components/layout/Section";
 import { Heading } from "@/components/ui/Heading";
 import { site } from "@/content/site";
+import { revealDelay } from "@/lib/motion";
 
 export function Differentiator() {
   const { differentiator } = site;
@@ -12,19 +13,26 @@ export function Differentiator() {
       aria-labelledby="differentiator-heading"
       tabIndex={-1}
     >
-      <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
-        {differentiator.eyebrow}
-      </p>
-      <Heading id="differentiator-heading" className="max-w-prose text-balance">
-        {differentiator.headline}
-      </Heading>
-      <p className="mt-6 max-w-prose text-body-large-mobile text-slate-600 md:text-body-large">
-        {differentiator.description}
-      </p>
+      <div data-reveal>
+        <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
+          {differentiator.eyebrow}
+        </p>
+        <Heading
+          id="differentiator-heading"
+          className="max-w-prose text-balance"
+        >
+          {differentiator.headline}
+        </Heading>
+        <p className="mt-6 max-w-prose text-body-large-mobile text-slate-600 md:text-body-large">
+          {differentiator.description}
+        </p>
+      </div>
       <dl className="mt-12 divide-y divide-sky-200 border-y border-sky-200">
-        {differentiator.comparison.map((row) => (
+        {differentiator.comparison.map((row, index) => (
           <div
             key={row.topic}
+            data-reveal
+            style={revealDelay(index)}
             className="grid gap-5 py-6 md:grid-cols-12 md:gap-8 md:py-8"
           >
             <dt className="font-heading font-semibold text-brand-950 md:col-span-3">
@@ -45,7 +53,11 @@ export function Differentiator() {
           </div>
         ))}
       </dl>
-      <p className="mt-5 max-w-prose text-caption text-slate-600">
+      <p
+        data-reveal
+        style={revealDelay(1, 120)}
+        className="mt-5 max-w-prose text-caption text-slate-600"
+      >
         {differentiator.note}
       </p>
     </Section>
