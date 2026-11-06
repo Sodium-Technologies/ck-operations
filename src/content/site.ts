@@ -258,7 +258,15 @@ export const site = {
     headline: "The people behind the workflow.",
     description:
       "Property operations and accounting specialists working alongside AI and automation, with human judgment where it matters.",
-    note: "Placeholder profiles. Names, roles, and details are illustrative pending owner approval.",
+    note: "Placeholder profiles and portrait artwork. Names, roles, and details are illustrative pending owner approval.",
+    controls: {
+      label: "Team profiles",
+      pause: "Pause carousel",
+      resume: "Resume carousel",
+      previous: "Previous team member",
+      next: "Next team member",
+      show: "Show profile for",
+    },
     members: [
       {
         name: "Jordan Ellis",

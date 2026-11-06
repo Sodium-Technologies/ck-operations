@@ -24,12 +24,14 @@ export default {
       borderRadius: { control: "0.5rem", card: "1rem" },
       boxShadow: { card: "0 1px 2px rgb(8 27 68 / 0.06)" },
       keyframes: {
-        marquee: {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-50%)" },
+        "fade-in": {
+          from: { opacity: "0", transform: "translateY(0.375rem)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
       },
-      animation: { marquee: "marquee 42s linear infinite" },
+      animation: {
+        "fade-in": "fade-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both",
+      },
       fontSize: {
         "display-mobile": ["2.25rem", { lineHeight: "1.1", fontWeight: "800" }],
         display: ["3.75rem", { lineHeight: "1.1", fontWeight: "800" }],
