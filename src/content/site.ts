@@ -19,16 +19,21 @@ export const site = {
     { label: "Services", href: "#services" },
     { label: "Platforms", href: "#platforms" },
   ],
-  primaryCta: { label: "Book a call", href: "#contact" },
-  // Marketing copy remains draft until explicitly approved by the owner.
-  copyReview: "Draft copy: All marketing sections await owner approval.",
-  hero: {
-    eyebrow: "Property management. AI + human.",
-    headline: "Scale your portfolio.",
-    headlineAccent: "Not your back-office headcount.",
+  primaryCta: { label: "Talk to us", href: "#contact" },
+  meta: {
+    title: "Cloud Krown Operations | Property management & accounting BPO",
     description:
-      "Cloud Krown brings property management specialists, AI agents, and workflow automation together as one operating workforce for U.S. property management companies.",
-    secondaryCta: { label: "Talk through your operations", href: "#contact" },
+      "Cloud Krown is a property management and cloud accounting BPO combining trained specialists, AI, and workflow automation for U.S. property management companies.",
+  },
+  hero: {
+    eyebrow: "Property Management & Cloud Accounting BPO",
+    headline: "Your property back office.",
+    headlineAccent: "Specialists + AI, working together.",
+    description:
+      "Cloud Krown is a specialized BPO for property management and cloud accounting.",
+    descriptionEmphasis:
+      "We improve repeatable workflows with AI and provide the trained people who manage your ongoing back-office work.",
+    secondaryCta: { label: "See how we work", href: "#solution" },
     supportingLine:
       "Automation for the volume. Experienced people for the judgment.",
     workflow: {
@@ -45,18 +50,46 @@ export const site = {
       caption: "Illustrative operating model, not a product interface.",
     },
   },
+  audiences: {
+    eyebrow: "Who we serve",
+    headline: "Built for the people behind the portfolio.",
+    description:
+      "We support property management firms and work directly with owners, landlords, and investors.",
+    cards: [
+      {
+        title: "Property management firm principals",
+        description:
+          "Add operational capacity as the portfolio grows, without adding back-office headcount at the same rate.",
+      },
+      {
+        title: "Operations leaders",
+        description:
+          "Keep leasing, maintenance, and tenant communication running with consistent processes and human oversight.",
+      },
+      {
+        title: "Accounting leaders",
+        description:
+          "Keep AP/AR, bank reconciliations, trust accounting, and reporting accurate and on schedule.",
+      },
+      {
+        title: "Owners, landlords & investors",
+        description:
+          "Keep property administration, records, and reporting organized as your holdings grow.",
+      },
+    ],
+  },
   problem: {
     eyebrow: "The back-office bottleneck",
     headline: "More properties. More moving parts.",
     description:
-      "Every growing portfolio brings more invoices, reconciliations, maintenance requests, and conversations. When the process stays manual, the workload grows with it.",
+      "Every growing portfolio brings more invoices, reconciliations, maintenance requests, and conversations. When the process stays manual, the workload grows with the portfolio.",
     perspective:
       "Adding people can increase capacity. It does not, by itself, change how the work gets done. Traditional outsourcing can move tasks to another team while leaving the same manual processes in place.",
     pressures: [
       {
         title: "Recurring volume",
         description:
-          "The routine work keeps coming: invoices, rent collection support, and updates across the portfolio.",
+          "The routine work keeps coming: invoices, rent follow-ups, and updates across the portfolio.",
       },
       {
         title: "More handoffs",
@@ -74,67 +107,70 @@ export const site = {
     eyebrow: "How it works",
     headline: "Automate the repeatable. Keep people in the loop.",
     description:
-      "Not people on one side and technology on the other. One workforce, with each kind of work handled where it belongs.",
-    automation: {
-      label: "Built for volume",
-      title: "AI + automation",
-      description:
-        "Handle repetitive, high-volume work through connected workflows.",
-      tasks: [
-        "Repeatable back-office tasks",
-        "Routine workflow steps",
-        "High-volume processing",
-      ],
-    },
-    specialists: {
-      label: "Built for judgment",
-      title: "Experienced specialists",
-      description:
-        "Keep people involved where context, communication, and decisions matter.",
-      tasks: [
-        "Exceptions and decisions",
-        "Tenant and owner communication",
-        "Quality control and review",
-      ],
-    },
+      "Not people on one side and technology on the other, but one workforce. AI and automation handle high-volume, repetitive work, while specialists handle exceptions, decisions, communication, and quality control.",
+    steps: [
+      {
+        label: "Understand",
+        title: "Map your operations",
+        description:
+          "We learn your systems, recurring tasks, handoffs, and review requirements.",
+      },
+      {
+        label: "Automate",
+        title: "Make repeatable work smarter",
+        description:
+          "We introduce AI and automation where they fit, with client-approved controls in place.",
+      },
+      {
+        label: "Operate",
+        title: "Run the ongoing work",
+        description:
+          "Our specialists process the work, handle exceptions, communicate with tenants and owners, and perform quality checks.",
+      },
+    ],
     closing: "Connected workflows. Human oversight.",
     closingDetail:
       "AI, automation, and specialists operate together, not as separate handoffs.",
   },
   services: {
-    eyebrow: "Services",
+    eyebrow: "What we take off your plate",
     headline: "The work behind every property.",
     description:
-      "Property operations, accounting, and the day-to-day details, supported by specialists and connected workflows.",
+      "Specialist-led support for property operations, accounting, and the day-to-day details. We work in the systems you already use, with automation where it helps.",
     groups: [
       {
-        title: "Property management outsourcing",
+        title: "Property management back-office support",
         description:
-          "Support for the recurring operational work that keeps your back office moving.",
-        items: ["Administrative operations", "Rent collection support"],
+          "Keep the operational details moving with experienced specialists.",
+        items: ["Administrative operations", "Rent collection & follow-up"],
       },
       {
         title: "Property accounting & bookkeeping",
         description:
-          "Specialist support for the books, transactions, and reporting behind your portfolio.",
+          "Accurate ongoing support for the books and financial activity behind every property.",
         items: [
           "AP/AR",
           "Bank reconciliations",
-          "Trust accounting",
+          "Trust accounting support",
+          "Owner reporting",
           "Financial reporting",
         ],
       },
       {
         title: "Leasing & resident support",
         description:
-          "Coordination across the leasing cycle, from the first steps to the next renewal.",
+          "Support across the leasing cycle, from new leases to renewals and move-outs.",
         items: ["Leasing support", "Renewals", "Move-ins/move-outs"],
       },
       {
         title: "Maintenance & communication",
         description:
           "Support for maintenance coordination and the conversations that need a human response.",
-        items: ["Maintenance coordination", "Tenant & owner communication"],
+        items: [
+          "Maintenance coordination",
+          "Vendor follow-up",
+          "Tenant & owner communication",
+        ],
       },
     ],
   },
@@ -225,7 +261,7 @@ export const site = {
     eyebrow: "The vision",
     headline: "Beyond outsourcing. A different way to grow.",
     description:
-      "Our vision is a back office where operational capacity can grow with the portfolio, without continuously adding headcount.",
+      "Our vision is a back office where operational capacity grows with the portfolio, without headcount growing in proportion.",
     detail:
       "Automate what machines do best. Keep experienced professionals where human judgment matters. Build the two into one operating workforce.",
     cta: { label: "Talk about your portfolio", href: "#contact" },
@@ -233,9 +269,9 @@ export const site = {
   contact: {
     heading: "Contact",
     eyebrow: "Let's talk",
-    headline: "Tell us about your back office.",
+    headline: "What could we take off your plate?",
     description:
-      "Share a little about your company, portfolio, and the work you need support with.",
+      "Tell us what you manage and where your team needs help. We'll discuss how the right mix of specialists, automation, and ongoing support can work for your team.",
     required: "All fields are required.",
     sensitiveInfo:
       "Please don't include tenant, owner, banking, or other sensitive information.",

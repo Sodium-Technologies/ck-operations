@@ -9,11 +9,11 @@ import Link from "next/link";
 export function Header() {
   return (
     <HeaderSurface>
-      <Container className="flex min-h-24 items-center justify-between gap-6 py-4">
+      <Container className="flex min-h-24 items-center justify-between gap-4 py-4 md:gap-6">
         <Link
           href="#top"
           aria-label={site.brand.homeLabel}
-          className="flex min-h-11 shrink-0 items-center gap-3 rounded-control text-brand-700 group-data-[theme=dark]/header:text-white group-data-[theme=dark]/header:focus-visible:outline-sky-400"
+          className="flex min-h-11 shrink-0 items-center gap-2 rounded-control text-brand-700 group-data-[theme=dark]/header:text-white group-data-[theme=dark]/header:focus-visible:outline-sky-400 sm:gap-3"
         >
           <Image
             src="/images/logo-mark-white.png"
@@ -32,7 +32,7 @@ export function Header() {
             priority
           />
           <span className="flex flex-col justify-center">
-            <span className="font-heading text-xl font-bold tracking-tight">
+            <span className="font-heading text-lg font-bold tracking-tight sm:text-xl">
               {site.brand.wordmark}
             </span>
             <span className="text-eyebrow-mobile uppercase md:text-eyebrow">

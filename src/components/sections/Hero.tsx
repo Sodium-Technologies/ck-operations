@@ -31,7 +31,10 @@ export function Hero() {
             </span>
           </Heading>
           <p className="mt-8 max-w-prose text-body-large-mobile text-sky-200 md:text-body-large">
-            {hero.description}
+            {hero.description}{" "}
+            <span className="font-semibold text-white">
+              {hero.descriptionEmphasis}
+            </span>
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href={site.primaryCta.href} tone="dark">
@@ -117,9 +120,6 @@ export function Hero() {
           </figcaption>
         </figure>
       </div>
-      <p className="mt-12 border-t border-sky-200/20 pt-5 text-caption text-sky-200">
-        {site.copyReview}
-      </p>
     </Section>
   );
 }

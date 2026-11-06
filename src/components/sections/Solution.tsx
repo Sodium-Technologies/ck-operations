@@ -26,38 +26,34 @@ export function Solution() {
         </p>
       </div>
       <div className="mt-12 overflow-hidden rounded-card border border-sky-200 bg-white shadow-card">
-        <div className="grid md:grid-cols-2">
-          {[solution.automation, solution.specialists].map((team, index) => (
-            <div
-              key={team.title}
-              className={`p-6 md:p-8 lg:p-10 ${index === 0 ? "border-b border-sky-200 bg-sky-100/50 md:border-b-0 md:border-r" : ""}`}
+        <ol className="grid md:grid-cols-3">
+          {solution.steps.map((step, index) => (
+            <li
+              key={step.title}
+              className={`p-6 md:p-8 lg:p-10 ${
+                index > 0
+                  ? "border-t border-sky-200 md:border-l md:border-t-0"
+                  : ""
+              }`}
             >
-              <p className="text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
-                {team.label}
+              <span
+                aria-hidden="true"
+                className="text-eyebrow-mobile tabular-nums text-brand-700 md:text-eyebrow"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <p className="mt-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
+                {step.label}
               </p>
-              <Heading as="h3" size="subheading" className="mt-4">
-                {team.title}
+              <Heading as="h3" size="subheading" className="mt-3">
+                {step.title}
               </Heading>
-              <p className="mt-4 max-w-prose text-slate-600">
-                {team.description}
+              <p className="mt-3 max-w-prose text-slate-600">
+                {step.description}
               </p>
-              <ul className="mt-6 space-y-3">
-                {team.tasks.map((task) => (
-                  <li
-                    key={task}
-                    className="flex items-start gap-3 text-ink-900"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 block size-2 shrink-0 rounded-full bg-brand-600"
-                    />
-                    {task}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
         <div className="border-t border-sky-200 px-6 py-6 md:flex md:items-center md:justify-between md:gap-8 md:px-8 lg:px-10">
           <p className="font-heading font-semibold text-brand-700">
             {solution.closing}

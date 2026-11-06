@@ -21,15 +21,14 @@ const jakarta = Plus_Jakarta_Sans({
   fallback: ["system-ui", "sans-serif"],
 });
 
-const title =
-  "Cloud Krown Operations | AI + human back office for property management";
+const title = site.meta.title;
 
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   ),
   title,
-  description: site.hero.description,
+  description: site.meta.description,
   applicationName: site.brand.name,
   alternates: { canonical: "/" },
   openGraph: {
@@ -37,7 +36,7 @@ export const metadata: Metadata = {
     url: "/",
     siteName: site.brand.name,
     title,
-    description: site.hero.description,
+    description: site.meta.description,
   },
 };
 

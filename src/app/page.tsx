@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
+import { Audiences } from "@/components/sections/Audiences";
 import { Problem } from "@/components/sections/Problem";
 import { Solution } from "@/components/sections/Solution";
 import { Services } from "@/components/sections/Services";
@@ -12,6 +13,7 @@ export default function HomePage() {
   return (
     <main id="main-content" tabIndex={-1} className="-mt-24">
       <Hero />
+      <Audiences />
       <Problem />
       <Solution />
       <Services />
