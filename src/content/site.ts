@@ -204,19 +204,54 @@ export const site = {
   },
   platforms: {
     eyebrow: "Works with",
-    headline: "The software your team already uses.",
+    headline: "The software our team already uses.",
     description:
       "Support for workflows across property management and accounting platforms.",
-    names: [
-      "AppFolio",
-      "Buildium",
-      "Rent Manager",
-      "DoorLoop",
-      "Yardi",
-      "QuickBooks",
-      "Xero",
+    items: [
+      {
+        name: "AppFolio",
+        logo: "/images/platforms/appfolio.svg",
+        width: 1200,
+        height: 310,
+      },
+      {
+        name: "Buildium",
+        logo: "/images/platforms/buildium.svg",
+        width: 329,
+        height: 105,
+      },
+      {
+        name: "Rent Manager",
+        logo: "/images/platforms/rent-manager.png",
+        width: 800,
+        height: 223,
+      },
+      {
+        name: "DoorLoop",
+        logo: "/images/platforms/doorloop.svg",
+        width: 128,
+        height: 33,
+      },
+      {
+        name: "Yardi",
+        logo: "/images/platforms/yardi.svg",
+        width: 285,
+        height: 70,
+      },
+      {
+        name: "QuickBooks",
+        logo: "/images/platforms/quickbooks.svg",
+        width: 270,
+        height: 69,
+      },
+      {
+        name: "Xero",
+        logo: "/images/platforms/xero.svg",
+        width: 79,
+        height: 22,
+      },
     ],
-    note: "Platform names indicate workflow compatibility only, not partnerships or endorsements.",
+    note: "Platform names and logos indicate workflow compatibility only, not partnerships or endorsements. All trademarks are the property of their respective owners.",
   },
   team: {
     eyebrow: "Our team",
