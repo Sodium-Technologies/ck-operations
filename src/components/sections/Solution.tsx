@@ -13,20 +13,15 @@ export function Solution() {
       aria-labelledby="solution-heading"
       tabIndex={-1}
     >
-      <div
-        data-reveal
-        className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16"
-      >
-        <div className="lg:col-span-7">
-          <p className="mb-4 flex items-center gap-3 text-eyebrow-mobile uppercase text-sky-400 md:text-eyebrow">
-            <span aria-hidden="true" className="h-px w-8 bg-sky-400" />
-            {solution.eyebrow}
-          </p>
-          <Heading id="solution-heading" className="text-balance">
-            {solution.headline}
-          </Heading>
-        </div>
-        <p className="max-w-prose text-body-large-mobile text-sky-200 md:text-body-large lg:col-span-5">
+      <div data-reveal>
+        <p className="mb-4 flex items-center gap-3 text-eyebrow-mobile uppercase text-sky-400 md:text-eyebrow">
+          <span aria-hidden="true" className="h-px w-8 bg-sky-400" />
+          {solution.eyebrow}
+        </p>
+        <Heading id="solution-heading" className="text-balance">
+          {solution.headline}
+        </Heading>
+        <p className="mt-6 text-body-large-mobile text-sky-200 md:text-body-large">
           {solution.description}
         </p>
       </div>

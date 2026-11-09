@@ -22,10 +22,10 @@ export function Contact() {
           <Heading id="contact-heading" className="text-balance">
             {site.contact.headline}
           </Heading>
-          <p className="mt-6 max-w-prose text-body-large-mobile text-slate-600 md:text-body-large">
+          <p className="mt-6 text-body-large-mobile text-slate-600 md:text-body-large">
             {site.contact.description}
           </p>
-          <p className="mt-4 max-w-prose text-slate-600">
+          <p className="mt-4 text-slate-600">
             {site.contact.descriptionDetail}
           </p>
           <p className="mt-8 text-caption text-slate-600">

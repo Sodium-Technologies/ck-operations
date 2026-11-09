@@ -13,19 +13,14 @@ export function Services() {
       aria-labelledby="services-heading"
       tabIndex={-1}
     >
-      <div
-        data-reveal
-        className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16"
-      >
-        <div className="lg:col-span-7">
-          <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
-            {services.eyebrow}
-          </p>
-          <Heading id="services-heading" className="text-balance">
-            {services.headline}
-          </Heading>
-        </div>
-        <p className="max-w-prose text-body-large-mobile text-slate-600 md:text-body-large lg:col-span-5">
+      <div data-reveal>
+        <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
+          {services.eyebrow}
+        </p>
+        <Heading id="services-heading" className="text-balance">
+          {services.headline}
+        </Heading>
+        <p className="mt-6 text-body-large-mobile text-slate-600 md:text-body-large">
           {services.description}
         </p>
       </div>

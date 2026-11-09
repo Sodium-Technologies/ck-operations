@@ -10,19 +10,14 @@ export function Flagship() {
 
   return (
     <Section id="pm-solution" aria-labelledby="flagship-heading" tabIndex={-1}>
-      <div
-        data-reveal
-        className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16"
-      >
-        <div className="lg:col-span-7">
-          <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
-            {flagship.eyebrow}
-          </p>
-          <Heading id="flagship-heading" className="text-balance">
-            {flagship.headline}
-          </Heading>
-        </div>
-        <p className="max-w-prose text-body-large-mobile text-slate-600 md:text-body-large lg:col-span-5">
+      <div data-reveal>
+        <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
+          {flagship.eyebrow}
+        </p>
+        <Heading id="flagship-heading" className="text-balance">
+          {flagship.headline}
+        </Heading>
+        <p className="mt-6 text-body-large-mobile text-slate-600 md:text-body-large">
           {flagship.description}
         </p>
       </div>

@@ -16,7 +16,7 @@ export function Platforms() {
 
   return (
     <Section id="platforms" aria-labelledby="platforms-heading" tabIndex={-1}>
-      <div data-reveal className="mx-auto max-w-prose text-center">
+      <div data-reveal>
         <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
           {platforms.eyebrow}
         </p>

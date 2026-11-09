@@ -13,19 +13,14 @@ export function Audiences() {
       aria-labelledby="audiences-heading"
       tabIndex={-1}
     >
-      <div
-        data-reveal
-        className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16"
-      >
-        <div className="lg:col-span-7">
-          <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
-            {audiences.eyebrow}
-          </p>
-          <Heading id="audiences-heading" className="text-balance">
-            {audiences.headline}
-          </Heading>
-        </div>
-        <p className="max-w-prose text-body-large-mobile text-slate-600 md:text-body-large lg:col-span-5">
+      <div data-reveal>
+        <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
+          {audiences.eyebrow}
+        </p>
+        <Heading id="audiences-heading" className="text-balance">
+          {audiences.headline}
+        </Heading>
+        <p className="mt-6 text-body-large-mobile text-slate-600 md:text-body-large">
           {audiences.description}
         </p>
       </div>
