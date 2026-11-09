@@ -2,6 +2,17 @@ import { z } from "zod";
 import { site } from "../content/site.ts";
 
 const messages = site.contact.validation;
+const representationValues = site.contact.representationOptions.map(
+  (option) => option.value,
+);
+const supportValues = site.contact.supportOptions.map((option) => option.value);
+
+function optionValue(values: readonly string[], message: string) {
+  return z
+    .string()
+    .trim()
+    .refine((value) => values.includes(value), message);
+}
 
 export const contactSchema = z.object({
   name: z.string().trim().min(1, messages.name).max(100, messages.name),
@@ -10,15 +21,8 @@ export const contactSchema = z.object({
     .trim()
     .max(254, messages.email)
     .pipe(z.email(messages.email)),
-  company: z
-    .string()
-    .trim()
-    .min(1, messages.company)
-    .max(150, messages.company),
-  portfolioSize: z
-    .string()
-    .trim()
-    .regex(/^\d{1,9}$/, messages.portfolioSize),
+  representation: optionValue(representationValues, messages.representation),
+  supportNeeded: optionValue(supportValues, messages.supportNeeded),
   message: z
     .string()
     .trim()
@@ -30,8 +34,8 @@ export const contactSchema = z.object({
 export const contactFieldSchema = z.enum([
   "name",
   "email",
-  "company",
-  "portfolioSize",
+  "representation",
+  "supportNeeded",
   "message",
 ]);
 export type ContactField = z.infer<typeof contactFieldSchema>;

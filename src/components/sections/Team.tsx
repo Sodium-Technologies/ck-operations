@@ -243,7 +243,7 @@ export function Team() {
   return (
     <Section
       id="team"
-      tone="tinted"
+      tone="light"
       aria-labelledby="team-heading"
       tabIndex={-1}
     >

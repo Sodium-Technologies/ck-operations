@@ -35,15 +35,9 @@ export function Audiences() {
             key={card.title}
             data-reveal
             style={revealDelay(index)}
-            className="group rounded-card border border-sky-200 bg-white p-6 shadow-card motion-safe:transition-[transform,box-shadow,border-color] motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:border-sky-400 hover:shadow-[0_18px_36px_-30px_rgba(8,27,68,0.4)] md:p-8"
+            className="rounded-card border border-sky-200 bg-white p-6 shadow-card motion-safe:transition-[transform,box-shadow,border-color] motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:border-sky-400 hover:shadow-[0_18px_36px_-30px_rgba(8,27,68,0.4)] md:p-8"
           >
-            <span
-              aria-hidden="true"
-              className="text-eyebrow-mobile tabular-nums text-brand-700 md:text-eyebrow"
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <Heading as="h3" size="subheading" className="mt-4">
+            <Heading as="h3" size="subheading">
               {card.title}
             </Heading>
             <p className="mt-3 max-w-prose text-slate-600">

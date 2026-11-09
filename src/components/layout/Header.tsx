@@ -47,7 +47,7 @@ export function Header() {
         </Link>
         <nav
           aria-label={site.accessibility.primaryNav}
-          className="hidden md:block"
+          className="hidden lg:block"
         >
           <ul className="flex items-center gap-5 lg:gap-8">
             {site.navigation.map((link) => (

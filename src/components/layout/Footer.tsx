@@ -37,6 +37,9 @@ export function Footer() {
             >
               {contactEmail}
             </a>
+            <p className="mt-4 max-w-xs text-caption text-sky-200">
+              {site.footer.tagline}
+            </p>
           </div>
           <nav
             aria-label={site.accessibility.footerNav}

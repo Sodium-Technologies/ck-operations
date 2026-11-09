@@ -8,7 +8,12 @@ import { ContactForm } from "./ContactForm";
 export function Contact() {
   const { NEXT_PUBLIC_CONTACT_EMAIL: contactEmail } = getContactEnv();
   return (
-    <Section id="contact" aria-labelledby="contact-heading" tabIndex={-1}>
+    <Section
+      id="contact"
+      tone="tinted"
+      aria-labelledby="contact-heading"
+      tabIndex={-1}
+    >
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div data-reveal className="lg:col-span-5">
           <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
@@ -19,6 +24,9 @@ export function Contact() {
           </Heading>
           <p className="mt-6 max-w-prose text-body-large-mobile text-slate-600 md:text-body-large">
             {site.contact.description}
+          </p>
+          <p className="mt-4 max-w-prose text-slate-600">
+            {site.contact.descriptionDetail}
           </p>
           <p className="mt-8 text-caption text-slate-600">
             {site.contact.directEmail}

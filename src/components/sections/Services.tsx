@@ -7,7 +7,12 @@ export function Services() {
   const { services } = site;
 
   return (
-    <Section id="services" aria-labelledby="services-heading" tabIndex={-1}>
+    <Section
+      id="services"
+      tone="tinted"
+      aria-labelledby="services-heading"
+      tabIndex={-1}
+    >
       <div
         data-reveal
         className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16"
@@ -24,28 +29,31 @@ export function Services() {
           {services.description}
         </p>
       </div>
-      <ul className="mt-12 grid gap-6 md:grid-cols-2">
-        {services.groups.map((group, index) => (
+
+      <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {services.packages.map((pkg, index) => (
           <li
-            key={group.title}
+            key={pkg.title}
             data-reveal
             style={revealDelay(index)}
-            className="group rounded-card border border-slate-200 bg-white p-6 shadow-card motion-safe:transition-[transform,box-shadow,border-color] motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:border-sky-400 hover:shadow-[0_18px_36px_-30px_rgba(8,27,68,0.4)] md:p-8"
+            className={`flex h-full flex-col rounded-card border bg-white p-6 shadow-card motion-safe:transition-[transform,box-shadow,border-color] motion-safe:duration-300 motion-safe:hover:-translate-y-1 md:p-8 ${
+              pkg.featured
+                ? "border-brand-700 ring-1 ring-brand-700 hover:shadow-[0_24px_44px_-30px_rgba(8,27,68,0.5)]"
+                : "border-slate-200 hover:border-sky-400 hover:shadow-[0_18px_36px_-30px_rgba(8,27,68,0.4)]"
+            }`}
           >
-            <span
-              aria-hidden="true"
-              className="mb-6 inline-flex size-11 items-center justify-center rounded-control bg-sky-100 text-caption font-semibold tabular-nums text-brand-700 motion-safe:transition-colors motion-safe:duration-200 group-hover:bg-brand-700 group-hover:text-white"
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <Heading as="h3" size="subheading">
-              {group.title}
-            </Heading>
-            <p className="mt-3 max-w-prose text-slate-600">
-              {group.description}
+            <p className="text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
+              <span aria-hidden="true" className="tabular-nums">
+                {pkg.number}
+              </span>{" "}
+              / {pkg.label}
             </p>
+            <Heading as="h3" size="subheading" className="mt-4">
+              {pkg.title}
+            </Heading>
+            <p className="mt-3 max-w-prose text-slate-600">{pkg.description}</p>
             <ul className="mt-6 space-y-3 border-t border-slate-200 pt-5">
-              {group.items.map((item) => (
+              {pkg.items.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-ink-900">
                   <span
                     aria-hidden="true"
@@ -55,9 +63,27 @@ export function Services() {
                 </li>
               ))}
             </ul>
+            <a
+              href={pkg.link.href}
+              className="mt-auto inline-flex min-h-11 items-center gap-2 pt-6 text-caption font-semibold text-brand-700 underline underline-offset-4 rounded-control transition-colors hover:text-brand-600"
+            >
+              {pkg.link.label}
+              <span aria-hidden="true">&rarr;</span>
+            </a>
           </li>
         ))}
       </ul>
+
+      <p
+        data-reveal
+        style={revealDelay(1, 80)}
+        className="mt-8 rounded-card border border-sky-200 bg-white p-6 text-slate-600 shadow-card md:px-8"
+      >
+        <strong className="font-semibold text-brand-950">
+          {services.note.label}
+        </strong>{" "}
+        {services.note.detail}
+      </p>
     </Section>
   );
 }

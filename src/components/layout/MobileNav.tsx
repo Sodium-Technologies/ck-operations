@@ -11,7 +11,7 @@ export function MobileNav() {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
     const closeOnDesktop = () => {
       if (desktop.matches) setOpen(false);
     };
@@ -21,7 +21,7 @@ export function MobileNav() {
 
   return (
     <div
-      className="md:hidden"
+      className="lg:hidden"
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           setOpen(false);

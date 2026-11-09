@@ -95,12 +95,18 @@ export function Hero() {
               {hero.descriptionEmphasis}
             </span>
           </motion.p>
+          <motion.p variants={item} className="mt-4 max-w-prose text-sky-200">
+            {hero.descriptionContinued}{" "}
+            <span className="font-semibold text-white">
+              {hero.descriptionContinuedEmphasis}
+            </span>
+          </motion.p>
           <motion.div
             variants={item}
             className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
           >
-            <Button href={site.primaryCta.href} tone="dark">
-              {site.primaryCta.label}
+            <Button href={hero.primaryCta.href} tone="dark">
+              {hero.primaryCta.label}
             </Button>
             <Button
               href={hero.secondaryCta.href}
