@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
 import { site } from "@/content/site";
 import { revealDelay } from "@/lib/motion";
+import styles from "./AccountingServices.module.css";
 
 type AccountingIcon = (typeof site.services.accounting.groups)[number]["icon"];
 
@@ -29,25 +30,9 @@ export function AccountingServices() {
       id="accounting-services"
       aria-labelledby="accounting-services-heading"
       tabIndex={-1}
-      className="mt-16 rounded-[1.75rem] border border-sky-200 bg-white shadow-[0_16px_56px_-32px_rgba(8,27,68,0.25)] md:mt-20"
+      className={styles.section}
     >
-      <div
-        data-reveal
-        data-tone="dark"
-        className="relative isolate overflow-hidden rounded-t-[1.7rem] bg-brand-950 px-6 py-9 text-white md:px-10 md:py-12"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(31,93,184,0.65),transparent_65%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-12 -top-40 -z-10 size-96 rounded-full border border-sky-200/10 shadow-[0_0_0_48px_rgba(191,221,247,0.04),0_0_0_96px_rgba(191,221,247,0.025)]"
-        />
-        <span
-          aria-hidden="true"
-          className="mb-5 block h-1 w-12 rounded-full bg-sky-400"
-        />
+      <div data-reveal>
         <Heading
           as="h3"
           id="accounting-services-heading"
@@ -56,7 +41,7 @@ export function AccountingServices() {
           {accounting.headline}
         </Heading>
       </div>
-      <ol className="grid gap-4 p-4 md:grid-cols-2 md:gap-5 md:p-6">
+      <ol className="mt-8 grid gap-6 md:grid-cols-2">
         {accounting.groups.map((group, index) => {
           const Icon = icons[group.icon];
           return (
@@ -105,10 +90,7 @@ export function AccountingServices() {
           );
         })}
       </ol>
-      <div
-        data-reveal
-        className="flex justify-center rounded-b-[1.7rem] border-t border-sky-200/70 bg-sky-50/60 px-5 py-6 md:py-7"
-      >
+      <div data-reveal className="mt-8 flex justify-start">
         <Button
           href={accounting.cta.href}
           className="group w-full gap-3 sm:w-auto sm:px-7"
