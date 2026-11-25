@@ -5,6 +5,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Section } from "@/components/layout/Section";
+import { Heading } from "@/components/ui/Heading";
 import { site } from "@/content/site";
 import styles from "./Problem.module.css";
 
@@ -27,17 +28,29 @@ export function Problem() {
       className={styles.section}
     >
       <div data-reveal className={styles.panel}>
-        <p className={styles.eyebrow}>{problem.eyebrow}</p>
-        <h2 id="problem-heading" className={styles.heading}>
+        <p className={`${styles.eyebrow} text-eyebrow-mobile md:text-eyebrow`}>
+          {problem.eyebrow}
+        </p>
+        <Heading
+          id="problem-heading"
+          className={`${styles.heading} text-balance`}
+        >
           {problem.headline}
-        </h2>
-        <p className={styles.introduction}>{problem.description}</p>
+        </Heading>
+        <p
+          className={`${styles.introduction} text-body-large-mobile md:text-body-large`}
+        >
+          {problem.description}
+        </p>
         <ol className={styles.pressures}>
           {problem.pressures.map((pressure, index) => {
             const Icon = icons[pressure.icon];
             return (
               <li key={pressure.title}>
-                <span aria-hidden="true" className={styles.number}>
+                <span
+                  aria-hidden="true"
+                  className={`${styles.number} text-eyebrow-mobile tabular-nums md:text-eyebrow`}
+                >
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <Icon
@@ -45,8 +58,12 @@ export function Problem() {
                   className={styles.icon}
                   strokeWidth={2}
                 />
-                <h3 className={styles.title}>{pressure.title}</h3>
-                <p className={styles.description}>{pressure.description}</p>
+                <Heading as="h3" size="subheading" className={styles.title}>
+                  {pressure.title}
+                </Heading>
+                <p className={`${styles.description} text-body`}>
+                  {pressure.description}
+                </p>
               </li>
             );
           })}
