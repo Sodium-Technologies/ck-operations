@@ -1,45 +1,57 @@
+import {
+  RefreshCw,
+  ShieldCheck,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
 import { Section } from "@/components/layout/Section";
-import { Heading } from "@/components/ui/Heading";
 import { site } from "@/content/site";
-import { revealDelay } from "@/lib/motion";
+import styles from "./Problem.module.css";
+
+type PressureIcon = (typeof site.problem.pressures)[number]["icon"];
+
+const icons: Record<PressureIcon, LucideIcon> = {
+  refresh: RefreshCw,
+  workflow: Workflow,
+  shield: ShieldCheck,
+};
 
 export function Problem() {
   const { problem } = site;
 
   return (
-    <Section id="problem" aria-labelledby="problem-heading" tabIndex={-1}>
-      <div data-reveal>
-        <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
-          {problem.eyebrow}
-        </p>
-        <Heading id="problem-heading" className="text-balance">
+    <Section
+      id="problem"
+      aria-labelledby="problem-heading"
+      tabIndex={-1}
+      className={styles.section}
+    >
+      <div data-reveal className={styles.panel}>
+        <p className={styles.eyebrow}>{problem.eyebrow}</p>
+        <h2 id="problem-heading" className={styles.heading}>
           {problem.headline}
-        </Heading>
-        <div className="mt-6 space-y-5">
-          <p className="text-body-large-mobile text-ink-900 md:text-body-large">
-            {problem.description}
-          </p>
-          <p className="text-slate-600">{problem.perspective}</p>
-        </div>
+        </h2>
+        <p className={styles.introduction}>{problem.description}</p>
+        <ol className={styles.pressures}>
+          {problem.pressures.map((pressure, index) => {
+            const Icon = icons[pressure.icon];
+            return (
+              <li key={pressure.title}>
+                <span aria-hidden="true" className={styles.number}>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <Icon
+                  aria-hidden="true"
+                  className={styles.icon}
+                  strokeWidth={2}
+                />
+                <h3 className={styles.title}>{pressure.title}</h3>
+                <p className={styles.description}>{pressure.description}</p>
+              </li>
+            );
+          })}
+        </ol>
       </div>
-      <ul className="mt-12 grid gap-8 border-t border-slate-200 pt-8 md:grid-cols-3 md:gap-10">
-        {problem.pressures.map((pressure, index) => (
-          <li key={pressure.title} data-reveal style={revealDelay(index)}>
-            <span
-              aria-hidden="true"
-              className="text-eyebrow-mobile tabular-nums text-brand-700 md:text-eyebrow"
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <Heading as="h3" size="subheading" className="mt-4">
-              {pressure.title}
-            </Heading>
-            <p className="mt-3 max-w-prose text-slate-600">
-              {pressure.description}
-            </p>
-          </li>
-        ))}
-      </ul>
     </Section>
   );
 }

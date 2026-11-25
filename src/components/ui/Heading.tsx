@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef } from "react";
 
 type HeadingProps = ComponentPropsWithoutRef<"h2"> & {
-  as?: "h1" | "h2" | "h3";
+  as?: "h1" | "h2" | "h3" | "h4";
   size?: "display" | "heading" | "subheading";
 };
 

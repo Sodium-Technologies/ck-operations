@@ -1,3 +1,8 @@
+const consultationCta = {
+  label: "Book a free consultation",
+  href: "#contact",
+} as const;
+
 export const site = {
   brand: {
     name: "Cloud Krown Operations",
@@ -31,18 +36,15 @@ export const site = {
     eyebrow: "Property management back office · Cloud bookkeeping & accounting",
     headline: "Smarter Property Management & Accounting.",
     headlineAccent: "One Back-Office Partner. Powered by People and AI.",
-    description:
-      "Cloud Krown Operations helps property management businesses outsource",
-    descriptionEmphasis:
-      "both their day-to-day PM operations and property accounting through one coordinated team.",
-    descriptionContinued: "Need only one side of the business? We provide",
-    descriptionContinuedEmphasis:
-      "property management operations or bookkeeping and accounting independently—including cloud accounting for businesses beyond real estate.",
+    paragraphs: [
+      "Cloud Krown Operations is an AI-enabled BPO providing end-to-end property management and accounting support through one coordinated team. We combine experienced industry specialists with intelligent automation to streamline workflows and manage your ongoing back-office operations.",
+      "Need support in just one area? Our property management and cloud bookkeeping services are also available independently, with accounting solutions for businesses beyond real estate.",
+    ],
     primaryCta: {
-      label: "Explore the PM back-office solution",
-      href: "#pm-solution",
+      label: "Explore our solutions",
+      href: "#services",
     },
-    secondaryCta: { label: "See all service options", href: "#services" },
+    secondaryCta: consultationCta,
     supportingLine:
       "Your Back-Office, Re-Imagined. AI-skilled specialists · Smart workflow automation · Ongoing human-led service",
     workflow: {
@@ -61,9 +63,9 @@ export const site = {
   },
   flagship: {
     eyebrow: "Our flagship solution for property management businesses",
-    headline: "Your entire PM back office, coordinated under one roof.",
+    headline: "Two Expert Teams. One Smarter Property Management Back Office.",
     description:
-      "Property management operations and accounting work hand in hand. Outsource both to CKO for one connected back-office solution—or select only the support your team needs.",
+      "Outsource your property management operations and accounting through one coordinated partner. Our specialists automate suitable workflows and provide ongoing support to keep your back office running.",
     cards: [
       {
         label: "Property management operations",
@@ -91,63 +93,64 @@ export const site = {
       },
     ],
     callout: {
-      title: "One partner. Two expert teams. A connected workflow.",
+      title: "One Partner. Two Expert Teams. AI-Enabled Workflows.",
       detail:
-        "We can coordinate the handoffs between property operations and accounting, with suitable AI automation and ongoing human review.",
+        "Our specialists streamline repetitive processes through automation, manage exceptions with human judgment, and provide ongoing back-office support.",
       cta: { label: "Discuss a complete PM solution", href: "#contact" },
     },
   },
   audiences: {
     eyebrow: "Who we serve",
     headline:
-      "Deeply specialized in property management. Open to businesses beyond it.",
+      "Specialized in Property Management. Supporting Businesses Across Industries.",
     description:
       "Property management and real estate are our primary focus. Our cloud bookkeeping and accounting practice also supports businesses in other industries that need reliable ongoing financial operations.",
     cards: [
       {
-        title: "Property management companies",
+        title: "Property Management Companies & Managers",
         description:
-          "Our flagship offering: combined PM operations and property accounting, or either service separately.",
+          "Scale your portfolio and reduce daily operational workload with outsourced property management and accounting support.",
       },
       {
-        title: "Real estate owners & investors",
+        title: "Property Owners, Landlords & Investors",
         description:
-          "Property-level bookkeeping, reconciliations, owner reporting, and relevant administrative support.",
+          "Keep your rental operations organized and financial records accurate without building an in-house back office.",
       },
       {
-        title: "Businesses across industries",
+        title: "Accounting & Bookkeeping Firms",
         description:
-          "Cloud bookkeeping, AP / AR, reconciliations, cleanups and financial reporting—without PM services.",
+          "Expand your capacity with specialist bookkeeping support, reconciliations, and recurring accounting services for your clients.",
       },
       {
-        title: "Accounting & bookkeeping firms",
+        title: "Businesses Across Industries",
         description:
-          "Additional specialist bookkeeping capacity and recurring accounting support within defined workflows.",
+          "Outsource cloud bookkeeping, accounts payable and receivable, reconciliations, and financial reporting to experienced accounting specialists.",
       },
     ],
   },
   problem: {
-    eyebrow: "The back-office bottleneck",
-    headline: "More properties. More moving parts.",
+    eyebrow: "The back-office challenge",
+    headline: "As your business grows, so does the back-office workload.",
     description:
-      "Every growing portfolio brings more invoices, reconciliations, maintenance requests, and conversations. When the process stays manual, the workload grows with the portfolio.",
-    perspective:
-      "Adding people can increase capacity. It does not, by itself, change how the work gets done. Traditional outsourcing can move tasks to another team while leaving the same manual processes in place.",
+      "More transactions, requests, follow-ups, and reporting create growing administrative demands. Without efficient workflows and the right expertise, routine work can consume valuable time.",
     pressures: [
       {
-        title: "Recurring volume",
+        icon: "refresh",
+        title: "Repetitive Work",
         description:
-          "The routine work keeps coming: invoices, rent follow-ups, and updates across the portfolio.",
+          "Invoices, reconciliations, maintenance requests, and follow-ups keep piling up.",
       },
       {
-        title: "More handoffs",
+        icon: "workflow",
+        title: "Disconnected Workflows",
         description:
-          "Accounting, property operations, and communication all need to stay connected.",
+          "Poor coordination between teams can cause delays, missed updates, and unnecessary rework.",
       },
       {
-        title: "Decisions still matter",
+        icon: "shield",
+        title: "Accuracy & Accountability",
         description:
-          "Exceptions, owner questions, and quality checks need experienced human judgment.",
+          "Financial records, exceptions, and critical decisions require experienced oversight.",
       },
     ],
   },
@@ -229,18 +232,56 @@ export const site = {
         description:
           "For property management and real estate businesses and companies across other industries. No PM operations engagement required.",
         items: [
-          "Property & real estate accounting",
-          "General business bookkeeping",
-          "AP / AR & reconciliations",
-          "Cleanup & monthly reporting",
+          "General Accounting & Bookkeeping",
+          "Financial Management & Reporting",
+          "Accounts & Payroll Management",
+          "Real Estate & Property Accounting",
         ],
         link: {
           label: "Explore accounting-only support",
-          href: "#contact",
+          href: "#accounting-services",
         },
         featured: false,
       },
     ],
+    accounting: {
+      headline: "Our Accounting Services",
+      groups: [
+        {
+          title: "General Accounting & Bookkeeping",
+          items: [
+            "Full-Cycle Bookkeeping",
+            "General Ledger Management",
+            "Bank & Credit Card Reconciliation",
+          ],
+        },
+        {
+          title: "Financial Management & Reporting",
+          items: [
+            "Financial Statements & Reporting",
+            "Budgeting & Cash Flow Forecasting",
+            "Financial Analysis & Performance Monitoring",
+          ],
+        },
+        {
+          title: "Accounts & Payroll Management",
+          items: [
+            "Accounts Payable & Receivable",
+            "Payroll Processing & Reconciliation",
+            "Month-End & Year-End Closing",
+          ],
+        },
+        {
+          title: "Real Estate & Property Accounting",
+          items: [
+            "Property-Level Accounting & Reconciliation",
+            "Rental Income & Expense Management",
+            "Construction Accounting & Job Costing",
+          ],
+        },
+      ],
+      cta: consultationCta,
+    },
     note: {
       label: "Flexible by design.",
       detail:

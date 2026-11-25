@@ -2,6 +2,7 @@ import { Section } from "@/components/layout/Section";
 import { Heading } from "@/components/ui/Heading";
 import { site } from "@/content/site";
 import { revealDelay } from "@/lib/motion";
+import { AccountingServices } from "./AccountingServices";
 
 export function Services() {
   const { services } = site;
@@ -68,6 +69,8 @@ export function Services() {
           </li>
         ))}
       </ul>
+
+      <AccountingServices />
 
       <p
         data-reveal

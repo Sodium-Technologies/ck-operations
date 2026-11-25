@@ -62,21 +62,19 @@ export function Hero() {
             </span>
           </Heading>
         </motion.div>
-        <motion.p
-          variants={item}
-          className="mt-8 text-body-large-mobile text-sky-200 md:text-body-large"
-        >
-          {hero.description}{" "}
-          <span className="font-semibold text-white">
-            {hero.descriptionEmphasis}
-          </span>
-        </motion.p>
-        <motion.p variants={item} className="mt-4 text-sky-200">
-          {hero.descriptionContinued}{" "}
-          <span className="font-semibold text-white">
-            {hero.descriptionContinuedEmphasis}
-          </span>
-        </motion.p>
+        {hero.paragraphs.map((paragraph, index) => (
+          <motion.p
+            key={paragraph}
+            variants={item}
+            className={
+              index === 0
+                ? "mt-8 text-body-large-mobile text-sky-200 md:text-body-large"
+                : "mt-4 text-sky-200"
+            }
+          >
+            {paragraph}
+          </motion.p>
+        ))}
         <motion.div
           variants={item}
           className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
