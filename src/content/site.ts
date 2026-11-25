@@ -248,6 +248,7 @@ export const site = {
       headline: "Our Accounting Services",
       groups: [
         {
+          icon: "bookkeeping",
           title: "General Accounting & Bookkeeping",
           items: [
             "Full-Cycle Bookkeeping",
@@ -256,6 +257,7 @@ export const site = {
           ],
         },
         {
+          icon: "reporting",
           title: "Financial Management & Reporting",
           items: [
             "Financial Statements & Reporting",
@@ -264,6 +266,7 @@ export const site = {
           ],
         },
         {
+          icon: "payroll",
           title: "Accounts & Payroll Management",
           items: [
             "Accounts Payable & Receivable",
@@ -272,6 +275,7 @@ export const site = {
           ],
         },
         {
+          icon: "property",
           title: "Real Estate & Property Accounting",
           items: [
             "Property-Level Accounting & Reconciliation",
