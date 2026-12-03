@@ -10,6 +10,7 @@ import {
   type TouchEvent,
 } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { Pause, Play } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { Heading } from "@/components/ui/Heading";
 import { site } from "@/content/site";
@@ -243,11 +244,11 @@ export function Team() {
   return (
     <Section
       id="team"
-      tone="tinted"
+      tone="light"
       aria-labelledby="team-heading"
       tabIndex={-1}
     >
-      <div data-reveal className="max-w-prose">
+      <div data-reveal>
         <p className="mb-4 text-eyebrow-mobile uppercase text-brand-700 md:text-eyebrow">
           {team.eyebrow}
         </p>
@@ -290,32 +291,23 @@ export function Team() {
               type="button"
               aria-pressed={isPaused}
               aria-label={isPaused ? team.controls.resume : team.controls.pause}
+              title={isPaused ? team.controls.resume : team.controls.pause}
               onClick={togglePause}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-control border border-brand-700 px-3 text-caption font-semibold text-brand-700 transition-colors hover:bg-white motion-reduce:hidden sm:px-4"
+              className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-white text-brand-700 transition-colors hover:border-brand-700 hover:bg-sky-50 motion-reduce:hidden"
             >
               {isPaused ? (
-                <svg
+                <Play
                   aria-hidden="true"
-                  viewBox="0 0 20 20"
-                  className="size-4"
-                  fill="currentColor"
-                >
-                  <path d="M6.75 4.5a1 1 0 0 1 1.5-.86l7 4.5a1 1 0 0 1 0 1.72l-7 4.5a1 1 0 0 1-1.5-.86V4.5Z" />
-                </svg>
+                  className="size-5"
+                  strokeWidth={1.75}
+                />
               ) : (
-                <svg
+                <Pause
                   aria-hidden="true"
-                  viewBox="0 0 20 20"
-                  className="size-4"
-                  fill="currentColor"
-                >
-                  <rect x="5" y="4" width="3.5" height="12" rx="1" />
-                  <rect x="11.5" y="4" width="3.5" height="12" rx="1" />
-                </svg>
+                  className="size-5"
+                  strokeWidth={1.75}
+                />
               )}
-              <span className="hidden sm:inline">
-                {isPaused ? team.controls.resume : team.controls.pause}
-              </span>
             </button>
           </div>
         </div>

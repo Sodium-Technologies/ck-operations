@@ -1,0 +1,65 @@
+/* Retain the reference panel's visual treatment; typography uses shared tokens. */
+.section {
+  padding-block: 16px 20px;
+  background: #fcfcfc;
+  color: #091d45;
+}
+
+.panel {
+  width: 100%;
+  margin-inline: auto;
+  padding: 16px 18px 18px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.eyebrow {
+  color: #13549b;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin-top: 12px;
+}
+
+.introduction {
+  margin-top: 14px;
+  color: #536580;
+}
+
+.pressures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 27px;
+  padding-top: 26px;
+  border-top: 2px solid #dfe7f0;
+}
+
+.number {
+  display: block;
+  color: #13549b;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 9px;
+  color: #13549b;
+}
+
+.title {
+  margin-top: 12px;
+}
+
+.description {
+  margin-top: 10px;
+  color: #536580;
+}
+
+@media (max-width: 767px) {
+  .pressures {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

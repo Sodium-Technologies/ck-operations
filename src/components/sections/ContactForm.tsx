@@ -42,8 +42,8 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
     defaultValues: {
       name: "",
       email: "",
-      company: "",
-      portfolioSize: "",
+      representation: "",
+      supportNeeded: "",
       message: "",
       website: "",
     },
@@ -105,7 +105,7 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
   const inputClass =
     "mt-2 min-h-11 w-full rounded-control border border-slate-600 bg-white px-3 py-3 text-body text-ink-900 transition-[border-color,box-shadow] duration-200 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/30 aria-[invalid=true]:border-danger-600";
   return (
-    <div className="rounded-card border border-slate-200 bg-sky-50 p-6 shadow-card md:p-8">
+    <div className="rounded-card border border-slate-200 bg-white p-6 shadow-card md:p-8">
       <AnimatePresence mode="wait" initial={false}>
         {result?.ok ? (
           <motion.div
@@ -153,57 +153,110 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
               disabled={isSubmitting}
               className="grid min-w-0 gap-6 sm:grid-cols-2"
             >
-              {(["name", "email", "company", "portfolioSize"] as const).map(
-                (field) => (
-                  <div key={field} className="min-w-0">
-                    <label
-                      htmlFor={`contact-${field}`}
-                      className="text-caption font-semibold text-ink-900"
+              {(["name", "email"] as const).map((field) => (
+                <div key={field} className="min-w-0">
+                  <label
+                    htmlFor={`contact-${field}`}
+                    className="text-caption font-semibold text-ink-900"
+                  >
+                    {copy.fields[field]}
+                  </label>
+                  <input
+                    {...register(field)}
+                    id={`contact-${field}`}
+                    type={field === "email" ? "email" : "text"}
+                    autoComplete={field === "email" ? "email" : "name"}
+                    maxLength={field === "email" ? 254 : 100}
+                    required
+                    aria-invalid={!!errors[field]}
+                    aria-describedby={
+                      errors[field] ? `contact-${field}-error` : undefined
+                    }
+                    className={inputClass}
+                  />
+                  {errors[field] && (
+                    <p
+                      id={`contact-${field}-error`}
+                      role="alert"
+                      className="mt-2 text-caption text-danger-600 motion-safe:animate-fade-in"
                     >
-                      {copy.fields[field]}
-                    </label>
-                    <input
-                      {...register(field)}
-                      id={`contact-${field}`}
-                      type={field === "email" ? "email" : "text"}
-                      inputMode={
-                        field === "portfolioSize" ? "numeric" : undefined
-                      }
-                      autoComplete={
-                        {
-                          name: "name",
-                          email: "email",
-                          company: "organization",
-                          portfolioSize: "off",
-                        }[field]
-                      }
-                      maxLength={
-                        {
-                          name: 100,
-                          email: 254,
-                          company: 150,
-                          portfolioSize: 9,
-                        }[field]
-                      }
-                      required
-                      aria-invalid={!!errors[field]}
-                      aria-describedby={
-                        errors[field] ? `contact-${field}-error` : undefined
-                      }
-                      className={inputClass}
-                    />
-                    {errors[field] && (
-                      <p
-                        id={`contact-${field}-error`}
-                        role="alert"
-                        className="mt-2 text-caption text-danger-600 motion-safe:animate-fade-in"
-                      >
-                        {errors[field]?.message}
-                      </p>
-                    )}
-                  </div>
-                ),
-              )}
+                      {errors[field]?.message}
+                    </p>
+                  )}
+                </div>
+              ))}
+              <div className="min-w-0">
+                <label
+                  htmlFor="contact-representation"
+                  className="text-caption font-semibold text-ink-900"
+                >
+                  {copy.fields.representation}
+                </label>
+                <select
+                  {...register("representation")}
+                  id="contact-representation"
+                  required
+                  aria-invalid={!!errors.representation}
+                  aria-describedby={
+                    errors.representation
+                      ? "contact-representation-error"
+                      : undefined
+                  }
+                  className={inputClass}
+                >
+                  <option value="">{copy.selectPlaceholder}</option>
+                  {copy.representationOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                {errors.representation && (
+                  <p
+                    id="contact-representation-error"
+                    role="alert"
+                    className="mt-2 text-caption text-danger-600 motion-safe:animate-fade-in"
+                  >
+                    {errors.representation.message}
+                  </p>
+                )}
+              </div>
+              <div className="min-w-0">
+                <label
+                  htmlFor="contact-supportNeeded"
+                  className="text-caption font-semibold text-ink-900"
+                >
+                  {copy.fields.supportNeeded}
+                </label>
+                <select
+                  {...register("supportNeeded")}
+                  id="contact-supportNeeded"
+                  required
+                  aria-invalid={!!errors.supportNeeded}
+                  aria-describedby={
+                    errors.supportNeeded
+                      ? "contact-supportNeeded-error"
+                      : undefined
+                  }
+                  className={inputClass}
+                >
+                  <option value="">{copy.selectPlaceholder}</option>
+                  {copy.supportOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                {errors.supportNeeded && (
+                  <p
+                    id="contact-supportNeeded-error"
+                    role="alert"
+                    className="mt-2 text-caption text-danger-600 motion-safe:animate-fade-in"
+                  >
+                    {errors.supportNeeded.message}
+                  </p>
+                )}
+              </div>
               <div className="sm:col-span-2">
                 <label
                   htmlFor="contact-message"

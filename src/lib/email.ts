@@ -10,6 +10,14 @@ export async function sendContactEmail(
   const env = getContactEnv();
   const resend = new Resend(env.RESEND_API_KEY);
   const labels = site.contact.fields;
+  const representation =
+    site.contact.representationOptions.find(
+      (option) => option.value === data.representation,
+    )?.label ?? data.representation;
+  const supportNeeded =
+    site.contact.supportOptions.find(
+      (option) => option.value === data.supportNeeded,
+    )?.label ?? data.supportNeeded;
   const { data: sent, error } = await resend.emails.send(
     {
       from: env.CONTACT_FROM_EMAIL,
@@ -19,8 +27,8 @@ export async function sendContactEmail(
       text: [
         `${labels.name}: ${data.name}`,
         `${labels.email}: ${data.email}`,
-        `${labels.company}: ${data.company}`,
-        `${labels.portfolioSize}: ${data.portfolioSize}`,
+        `${labels.representation}: ${representation}`,
+        `${labels.supportNeeded}: ${supportNeeded}`,
         "",
         `${labels.message}:`,
         data.message,

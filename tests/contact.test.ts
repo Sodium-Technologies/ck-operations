@@ -10,8 +10,8 @@ const originalEnv = { ...process.env };
 const valid = {
   name: "Test Person",
   email: "visitor@example.invalid",
-  company: "Test Company",
-  portfolioSize: "120",
+  representation: "pm-firm",
+  supportNeeded: "combined",
   message: "Please discuss our operations.",
   website: "",
   submissionId: "00000000-0000-4000-8000-000000000001",
@@ -86,21 +86,37 @@ function request(body: unknown = valid, headers: Record<string, string> = {}) {
   });
 }
 
-test("shared schema trims fields and accepts a zero-property portfolio", () => {
+test("shared schema trims fields and accepts configured option values", () => {
   const result = contactSchema.parse({
     ...valid,
     name: " Test Person ",
-    portfolioSize: "0",
+    representation: "owner-investor",
+    supportNeeded: "general-accounting",
   });
   assert.equal(result.name, "Test Person");
-  assert.equal(result.portfolioSize, "0");
+  assert.equal(result.representation, "owner-investor");
+  assert.equal(result.supportNeeded, "general-accounting");
+  for (const option of site.contact.representationOptions) {
+    assert.equal(
+      contactSchema.safeParse({ ...valid, representation: option.value })
+        .success,
+      true,
+    );
+  }
+  for (const option of site.contact.supportOptions) {
+    assert.equal(
+      contactSchema.safeParse({ ...valid, supportNeeded: option.value })
+        .success,
+      true,
+    );
+  }
   for (const [field, value] of [
     ["name", " "],
     ["email", "not-email"],
-    ["company", ""],
-    ["portfolioSize", "-1"],
-    ["portfolioSize", "2.5"],
-    ["portfolioSize", "1e3"],
+    ["representation", ""],
+    ["representation", "unknown"],
+    ["supportNeeded", ""],
+    ["supportNeeded", "unknown"],
     ["message", "x".repeat(4001)],
   ]) {
     assert.equal(
@@ -123,17 +139,41 @@ test("valid submission sends plain text to fixed inbox with visitor Reply-To", a
   assert.equal(sent[0].reply_to, valid.email);
   assert.equal(sent[0].subject, site.contact.emailSubject);
   assert.equal("html" in sent[0], false);
+  assert.ok(
+    String(sent[0].text).includes(
+      `${site.contact.fields.representation}: Property management firm`,
+    ),
+  );
+  assert.ok(
+    String(sent[0].text).includes(
+      `${site.contact.fields.supportNeeded}: Complete PM back office — PM + accounting`,
+    ),
+  );
   assert.match(String(sent[0].text), /<script>/);
 });
 
 test("invalid input is rejected on the server and never emailed", async () => {
   const response = await POST(
-    request({ ...valid, email: "bad", message: " " }),
+    request({
+      ...valid,
+      email: "bad",
+      representation: "",
+      supportNeeded: "unknown",
+      message: " ",
+    }),
   );
   assert.equal(response.status, 400);
   const result = await response.json();
   assert.equal(result.ok, false);
   assert.equal(result.fieldErrors.email, site.contact.validation.email);
+  assert.equal(
+    result.fieldErrors.representation,
+    site.contact.validation.representation,
+  );
+  assert.equal(
+    result.fieldErrors.supportNeeded,
+    site.contact.validation.supportNeeded,
+  );
   assert.equal(result.fieldErrors.message, site.contact.validation.message);
   assert.equal(sent.length, 0);
 });
